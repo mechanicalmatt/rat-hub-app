@@ -1,0 +1,142 @@
+{
+ "checked": "2026-12-15",
+ "list": [
+  {
+   "name": "Holiday Kingdom animal nutcrackers",
+   "place": "Downtown Crossing, Boston",
+   "from": "2026-11-23",
+   "to": "2027-01-02",
+   "songs": [
+    "Dance of the Sugar Plum Fairy",
+    "March of the Toy Soldiers"
+   ],
+   "idea": "Dance beside each giant lit nutcracker and move down the trail.",
+   "source": "https://www.downtownboston.org/holidaykingdom/"
+  },
+  {
+   "name": "Snowport holiday market and 52-foot tree",
+   "place": "Seaport Common, Seaport",
+   "from": "2026-11-06",
+   "to": "2026-12-27",
+   "songs": [
+    "Rudolph the Red-Nosed Reindeer",
+    "Jingle Bells"
+   ],
+   "idea": "Play at dusk under the 10,000-light tree with the harbor behind.",
+   "source": "https://www.goboston.com/boston-stories/2026/10/28/snowport-holiday-market-2026-bostons-seaport-christmas-market-opens-november-6"
+  },
+  {
+   "name": "Frog Pond skating rink",
+   "place": "Boston Common, Boston",
+   "from": "2026-12-15",
+   "to": "2027-02-28",
+   "songs": [
+    "Skaters' Waltz",
+    "Winter Wonderland"
+   ],
+   "idea": "Dance on the rink edge while skaters glide past; closed Dec 25.",
+   "source": "https://bostonfrogpond.com/ice-skating/",
+   "open": true
+  },
+  {
+   "name": "Boston Common Christmas tree",
+   "place": "Boston Common, Boston",
+   "from": "2026-12-03",
+   "to": "2027-01-03",
+   "songs": [
+    "O Christmas Tree",
+    "Rudolph the Red-Nosed Reindeer"
+   ],
+   "idea": "Tip the trumpet to the lit tree, then bow to the crowd.",
+   "source": "https://www.boston.gov/calendar/boston-common-tree-lighting",
+   "open": true
+  },
+  {
+   "name": "Commonwealth Avenue Mall lit trees",
+   "place": "Back Bay, Boston",
+   "from": "2026-12-03",
+   "to": "2027-01-03",
+   "songs": [
+    "Sleigh Ride",
+    "White Christmas"
+   ],
+   "idea": "Dance down the lit tree tunnel after dark.",
+   "source": "https://www.boston.gov/calendar/2026-lighting-commonwealth-avenue-mall",
+   "open": true
+  },
+  {
+   "name": "Christopher Columbus Park lit trellis",
+   "place": "North End waterfront, Boston",
+   "from": "2026-11-23",
+   "to": "2027-01-03",
+   "songs": [
+    "Have Yourself a Merry Little Christmas",
+    "Carol of the Bells"
+   ],
+   "idea": "Play under the 260-foot light trellis with the harbor behind.",
+   "source": "https://www.goboston.com/boston-stories/2026/10/8/christmas-in-boston-2026-the-complete-holiday-guide",
+   "open": true
+  },
+  {
+   "name": "Boston Frostival drone show",
+   "place": "Boston Common, Boston",
+   "from": "2026-12-19",
+   "to": "2026-12-19",
+   "songs": [
+    "Carol of the Bells",
+    "Let It Snow"
+   ],
+   "idea": "Dance in the crowd with drones lighting the sky at 6pm.",
+   "source": "https://www.meetboston.com/articles/post/meet-boston-presents-the-2nd-annual-boston-frostival-giving-visitors-even-more-reasons-to-explore/"
+  },
+  {
+   "name": "Rose Kennedy Greenway winter lights",
+   "place": "Carolyn Lynch Garden, Greenway, Boston",
+   "from": "2026-12-15",
+   "to": "2027-02-28",
+   "songs": [
+    "Winter Wonderland",
+    "Let It Snow"
+   ],
+   "idea": "Play among the lit pergolas and lawn lights after dark.",
+   "source": "https://www.rosekennedygreenway.org/winter",
+   "open": true
+  },
+  {
+   "name": "Harvard Square Holiday Fair",
+   "place": "Crimson Galleria, Harvard Square, Cambridge",
+   "from": "2026-12-11",
+   "to": "2026-12-20",
+   "songs": [
+    "Jingle Bell Rock",
+    "Feliz Navidad"
+   ],
+   "idea": "Busk outside the fair entrance as shoppers file in.",
+   "source": "https://www.thebostoncalendar.com/events/harvard-square-holiday-fair--11"
+  },
+  {
+   "name": "SoWa Christmas Market",
+   "place": "SoWa Power Station, South End, Boston",
+   "from": "2026-11-20",
+   "to": "2026-12-27",
+   "songs": [
+    "Christmas (Baby Please Come Home)",
+    "Jingle Bells"
+   ],
+   "idea": "Dance at the entrance as makers and shoppers arrive.",
+   "source": "https://www.sowaboston.com/sowa-christmas-market/"
+  },
+  {
+   "name": "Frostival Lodge",
+   "place": "Copley Square, Boston",
+   "from": "2027-01-22",
+   "to": "2027-02-28",
+   "songs": [
+    "My Funny Valentine",
+    "Can't Help Falling in Love"
+   ],
+   "idea": "Play a Valentine's cover with the lodge glowing behind.",
+   "source": "https://www.meetboston.com/articles/post/meet-boston-presents-the-2nd-annual-boston-frostival-giving-visitors-even-more-reasons-to-explore/"
+  }
+ ]
+}

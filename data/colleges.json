@@ -1,0 +1,843 @@
+{
+ "checked": "2026-12-15",
+ "list": [
+  {
+   "id": "emerson",
+   "name": "Emerson",
+   "terms": [
+    {
+     "name": "Fall 2026",
+     "classesStart": null,
+     "classesEnd": "2026-12-17",
+     "finalsStart": null,
+     "finalsEnd": null,
+     "moveIn": null,
+     "commencement": null,
+     "breaks": []
+    },
+    {
+     "name": "Spring 2027",
+     "classesStart": "2027-01-12",
+     "classesEnd": "2027-04-30",
+     "finalsStart": null,
+     "finalsEnd": null,
+     "moveIn": "2027-01-08",
+     "commencement": "2027-05-07",
+     "breaks": [
+      {
+       "name": "MLK Day",
+       "start": "2027-01-18",
+       "end": "2027-01-18"
+      },
+      {
+       "name": "Presidents' Day",
+       "start": "2027-02-15",
+       "end": "2027-02-15"
+      },
+      {
+       "name": "Spring break",
+       "start": "2027-03-08",
+       "end": "2027-03-12"
+      },
+      {
+       "name": "Patriots' Day",
+       "start": "2027-04-19",
+       "end": "2027-04-19"
+      }
+     ]
+    }
+   ],
+   "source": "https://emerson.edu/academics/academic-calendars/2026-2027-academic-calendar"
+  },
+  {
+   "id": "bu",
+   "name": "BU",
+   "terms": [
+    {
+     "name": "Fall 2026",
+     "classesStart": "2026-09-02",
+     "classesEnd": "2026-12-10",
+     "finalsStart": "2026-12-14",
+     "finalsEnd": "2026-12-18",
+     "moveIn": null,
+     "commencement": null,
+     "breaks": [
+      {
+       "name": "Labor Day",
+       "start": "2026-09-07",
+       "end": "2026-09-07"
+      },
+      {
+       "name": "Indigenous Peoples' Day",
+       "start": "2026-10-12",
+       "end": "2026-10-12"
+      },
+      {
+       "name": "Thanksgiving recess",
+       "start": "2026-11-25",
+       "end": "2026-11-29"
+      }
+     ]
+    },
+    {
+     "name": "Spring 2027",
+     "classesStart": "2027-01-19",
+     "classesEnd": "2027-04-29",
+     "finalsStart": "2027-05-03",
+     "finalsEnd": "2027-05-07",
+     "moveIn": null,
+     "commencement": "2027-05-16",
+     "breaks": [
+      {
+       "name": "MLK Day",
+       "start": "2027-01-18",
+       "end": "2027-01-18"
+      },
+      {
+       "name": "Presidents' Day",
+       "start": "2027-02-15",
+       "end": "2027-02-15"
+      },
+      {
+       "name": "Spring recess",
+       "start": "2027-03-06",
+       "end": "2027-03-14"
+      },
+      {
+       "name": "Patriots' Day",
+       "start": "2027-04-19",
+       "end": "2027-04-19"
+      }
+     ]
+    },
+    {
+     "name": "Fall 2027",
+     "classesStart": "2027-09-02",
+     "classesEnd": "2027-12-09",
+     "finalsStart": "2027-12-13",
+     "finalsEnd": "2027-12-17",
+     "moveIn": null,
+     "commencement": null,
+     "breaks": [
+      {
+       "name": "Labor Day",
+       "start": "2027-09-06",
+       "end": "2027-09-06"
+      },
+      {
+       "name": "Indigenous Peoples' Day",
+       "start": "2027-10-11",
+       "end": "2027-10-11"
+      },
+      {
+       "name": "Thanksgiving recess",
+       "start": "2027-11-24",
+       "end": "2027-11-28"
+      }
+     ]
+    }
+   ],
+   "source": "https://www.bu.edu/reg/calendars/"
+  },
+  {
+   "id": "suffolk",
+   "name": "Suffolk",
+   "terms": [
+    {
+     "name": "Fall 2026",
+     "classesStart": "2026-09-09",
+     "classesEnd": "2026-12-11",
+     "finalsStart": "2026-12-14",
+     "finalsEnd": "2026-12-18",
+     "moveIn": null,
+     "commencement": null,
+     "breaks": [
+      {
+       "name": "Labor Day",
+       "start": "2026-09-07",
+       "end": "2026-09-07"
+      },
+      {
+       "name": "October break",
+       "start": "2026-10-12",
+       "end": "2026-10-12"
+      },
+      {
+       "name": "Veterans Day",
+       "start": "2026-11-11",
+       "end": "2026-11-11"
+      },
+      {
+       "name": "Thanksgiving break",
+       "start": "2026-11-25",
+       "end": "2026-11-28"
+      }
+     ]
+    },
+    {
+     "name": "Spring 2027",
+     "classesStart": "2027-01-19",
+     "classesEnd": "2027-05-03",
+     "finalsStart": "2027-05-05",
+     "finalsEnd": "2027-05-11",
+     "moveIn": null,
+     "commencement": "2027-05-22",
+     "breaks": [
+      {
+       "name": "MLK Day",
+       "start": "2027-01-18",
+       "end": "2027-01-18"
+      },
+      {
+       "name": "Presidents' Day",
+       "start": "2027-02-15",
+       "end": "2027-02-15"
+      },
+      {
+       "name": "Spring break",
+       "start": "2027-03-15",
+       "end": "2027-03-20"
+      },
+      {
+       "name": "Patriots' Day",
+       "start": "2027-04-19",
+       "end": "2027-04-19"
+      }
+     ]
+    },
+    {
+     "name": "Fall 2027",
+     "classesStart": "2027-09-08",
+     "classesEnd": "2027-12-10",
+     "finalsStart": "2027-12-13",
+     "finalsEnd": "2027-12-17",
+     "moveIn": null,
+     "commencement": null,
+     "breaks": [
+      {
+       "name": "Labor Day",
+       "start": "2027-09-06",
+       "end": "2027-09-06"
+      },
+      {
+       "name": "October break",
+       "start": "2027-10-11",
+       "end": "2027-10-11"
+      },
+      {
+       "name": "Thanksgiving break",
+       "start": "2027-11-24",
+       "end": "2027-11-27"
+      }
+     ]
+    }
+   ],
+   "source": "https://www.suffolk.edu/-/media/suffolk/documents/academics/academic-calendar/2627-academic-calendar.pdf"
+  },
+  {
+   "id": "berklee",
+   "name": "Berklee",
+   "terms": [
+    {
+     "name": "Fall 2026",
+     "classesStart": "2026-09-02",
+     "classesEnd": "2026-12-11",
+     "finalsStart": "2026-12-07",
+     "finalsEnd": "2026-12-11",
+     "moveIn": "2026-08-22",
+     "commencement": null,
+     "breaks": [
+      {
+       "name": "Labor Day",
+       "start": "2026-09-07",
+       "end": "2026-09-07"
+      },
+      {
+       "name": "Indigenous Peoples' Day",
+       "start": "2026-10-12",
+       "end": "2026-10-12"
+      },
+      {
+       "name": "Veterans Day",
+       "start": "2026-11-11",
+       "end": "2026-11-11"
+      },
+      {
+       "name": "Thanksgiving recess",
+       "start": "2026-11-25",
+       "end": "2026-11-29"
+      }
+     ]
+    },
+    {
+     "name": "Spring 2027",
+     "classesStart": "2027-01-19",
+     "classesEnd": "2027-05-07",
+     "finalsStart": "2027-05-03",
+     "finalsEnd": "2027-05-07",
+     "moveIn": "2027-01-12",
+     "commencement": "2027-05-08",
+     "breaks": [
+      {
+       "name": "MLK Day",
+       "start": "2027-01-18",
+       "end": "2027-01-18"
+      },
+      {
+       "name": "Presidents' Day",
+       "start": "2027-02-15",
+       "end": "2027-02-15"
+      },
+      {
+       "name": "Spring recess",
+       "start": "2027-03-14",
+       "end": "2027-03-21"
+      },
+      {
+       "name": "Patriots' Day",
+       "start": "2027-04-19",
+       "end": "2027-04-19"
+      }
+     ]
+    }
+   ],
+   "source": "https://www.berklee.edu/academics/2026-2027-academic-calendar"
+  },
+  {
+   "id": "northeastern",
+   "name": "Northeastern",
+   "terms": [
+    {
+     "name": "Fall 2026",
+     "classesStart": "2026-09-09",
+     "classesEnd": "2026-12-13",
+     "finalsStart": "2026-12-14",
+     "finalsEnd": "2026-12-20",
+     "moveIn": null,
+     "commencement": null,
+     "breaks": [
+      {
+       "name": "Labor Day",
+       "start": "2026-09-07",
+       "end": "2026-09-07"
+      },
+      {
+       "name": "Indigenous Peoples' Day",
+       "start": "2026-10-12",
+       "end": "2026-10-12"
+      },
+      {
+       "name": "Veterans Day",
+       "start": "2026-11-11",
+       "end": "2026-11-11"
+      },
+      {
+       "name": "Fall break",
+       "start": "2026-11-25",
+       "end": "2026-11-29"
+      }
+     ]
+    },
+    {
+     "name": "Spring 2027",
+     "classesStart": "2027-01-13",
+     "classesEnd": "2027-04-25",
+     "finalsStart": "2027-04-26",
+     "finalsEnd": "2027-05-02",
+     "moveIn": null,
+     "commencement": null,
+     "breaks": [
+      {
+       "name": "MLK Day",
+       "start": "2027-01-18",
+       "end": "2027-01-18"
+      },
+      {
+       "name": "Presidents' Day",
+       "start": "2027-02-15",
+       "end": "2027-02-15"
+      },
+      {
+       "name": "Spring break",
+       "start": "2027-03-08",
+       "end": "2027-03-14"
+      },
+      {
+       "name": "Patriots' Day",
+       "start": "2027-04-19",
+       "end": "2027-04-19"
+      }
+     ]
+    }
+   ],
+   "source": "https://registrar.northeastern.edu/wp-content/uploads/sites/9/2026-2027-Academic-Calendar.pdf"
+  },
+  {
+   "id": "mit",
+   "name": "MIT",
+   "terms": [
+    {
+     "name": "Fall 2026",
+     "classesStart": null,
+     "classesEnd": "2026-12-10",
+     "finalsStart": "2026-12-14",
+     "finalsEnd": "2026-12-18",
+     "moveIn": null,
+     "commencement": null,
+     "breaks": [
+      {
+       "name": "Indigenous Peoples' Day",
+       "start": "2026-10-12",
+       "end": "2026-10-12"
+      },
+      {
+       "name": "Veterans Day",
+       "start": "2026-11-11",
+       "end": "2026-11-11"
+      },
+      {
+       "name": "Thanksgiving",
+       "start": "2026-11-26",
+       "end": "2026-11-27"
+      }
+     ]
+    },
+    {
+     "name": "Spring 2027",
+     "classesStart": "2027-02-01",
+     "classesEnd": "2027-05-11",
+     "finalsStart": "2027-05-14",
+     "finalsEnd": "2027-05-19",
+     "moveIn": null,
+     "commencement": null,
+     "breaks": [
+      {
+       "name": "IAP (January, no regular term classes)",
+       "start": "2027-01-04",
+       "end": "2027-01-29"
+      },
+      {
+       "name": "MLK Day",
+       "start": "2027-01-18",
+       "end": "2027-01-18"
+      },
+      {
+       "name": "Presidents' Day",
+       "start": "2027-02-15",
+       "end": "2027-02-15"
+      },
+      {
+       "name": "Spring break",
+       "start": "2027-03-22",
+       "end": "2027-03-26"
+      },
+      {
+       "name": "Patriots' Day",
+       "start": "2027-04-19",
+       "end": "2027-04-19"
+      }
+     ]
+    },
+    {
+     "name": "Fall 2027 (projected)",
+     "classesStart": "2027-09-08",
+     "classesEnd": "2027-12-09",
+     "finalsStart": "2027-12-13",
+     "finalsEnd": "2027-12-17",
+     "moveIn": null,
+     "commencement": null,
+     "breaks": [
+      {
+       "name": "Labor Day",
+       "start": "2027-09-06",
+       "end": "2027-09-06"
+      },
+      {
+       "name": "Indigenous Peoples' Day",
+       "start": "2027-10-11",
+       "end": "2027-10-11"
+      },
+      {
+       "name": "Veterans Day",
+       "start": "2027-11-11",
+       "end": "2027-11-11"
+      },
+      {
+       "name": "Thanksgiving",
+       "start": "2027-11-25",
+       "end": "2027-11-26"
+      }
+     ]
+    }
+   ],
+   "source": "https://registrar.mit.edu/calendar/current-key-dates"
+  },
+  {
+   "id": "tufts",
+   "name": "Tufts",
+   "terms": [
+    {
+     "name": "Fall 2026",
+     "classesStart": "2026-09-08",
+     "classesEnd": "2026-12-14",
+     "finalsStart": "2026-12-16",
+     "finalsEnd": "2026-12-23",
+     "moveIn": null,
+     "commencement": null,
+     "breaks": [
+      {
+       "name": "Fall break",
+       "start": "2026-11-25",
+       "end": "2026-11-29"
+      }
+     ]
+    },
+    {
+     "name": "Spring 2027",
+     "classesStart": "2027-01-20",
+     "classesEnd": "2027-05-03",
+     "finalsStart": "2027-05-07",
+     "finalsEnd": "2027-05-14",
+     "moveIn": "2027-01-18",
+     "commencement": "2027-05-22",
+     "breaks": [
+      {
+       "name": "Spring break",
+       "start": "2027-03-20",
+       "end": "2027-03-28"
+      },
+      {
+       "name": "Presidents’ Day",
+       "start": "2027-02-15",
+       "end": "2027-02-15"
+      },
+      {
+       "name": "Patriots’ Day",
+       "start": "2027-04-19",
+       "end": "2027-04-19"
+      }
+     ]
+    }
+   ],
+   "source": "https://students.tufts.edu/family-engagement/about/important-dates"
+  },
+  {
+   "id": "lesley",
+   "name": "Lesley",
+   "terms": [
+    {
+     "name": "Fall 2026",
+     "classesStart": "2026-09-09",
+     "classesEnd": "2026-12-15",
+     "finalsStart": "2026-12-16",
+     "finalsEnd": "2026-12-22",
+     "moveIn": null,
+     "commencement": null,
+     "breaks": [
+      {
+       "name": "Labor Day",
+       "start": "2026-09-07",
+       "end": "2026-09-07"
+      },
+      {
+       "name": "Indigenous Peoples' Day",
+       "start": "2026-10-12",
+       "end": "2026-10-12"
+      },
+      {
+       "name": "Veterans Day",
+       "start": "2026-11-11",
+       "end": "2026-11-11"
+      },
+      {
+       "name": "Thanksgiving break",
+       "start": "2026-11-25",
+       "end": "2026-11-29"
+      },
+      {
+       "name": "Winter break",
+       "start": "2026-12-24",
+       "end": "2027-01-03"
+      }
+     ]
+    },
+    {
+     "name": "Spring 2027",
+     "classesStart": "2027-01-25",
+     "classesEnd": "2027-05-07",
+     "finalsStart": "2027-05-10",
+     "finalsEnd": "2027-05-14",
+     "moveIn": null,
+     "commencement": "2027-05-22",
+     "breaks": [
+      {
+       "name": "MLK Day",
+       "start": "2027-01-18",
+       "end": "2027-01-18"
+      },
+      {
+       "name": "Spring vacation",
+       "start": "2027-03-15",
+       "end": "2027-03-21"
+      },
+      {
+       "name": "Patriots' Day",
+       "start": "2027-04-19",
+       "end": "2027-04-19"
+      }
+     ]
+    }
+   ],
+   "source": "https://lesley.edu/index.php/internal/academic-calendar"
+  },
+  {
+   "id": "massart",
+   "name": "MassArt",
+   "terms": [
+    {
+     "name": "Fall 2026",
+     "classesStart": "2026-09-02",
+     "classesEnd": "2026-12-14",
+     "finalsStart": "2026-12-15",
+     "finalsEnd": "2026-12-18",
+     "moveIn": null,
+     "commencement": null,
+     "breaks": [
+      {
+       "name": "Labor Day",
+       "start": "2026-09-07",
+       "end": "2026-09-07"
+      },
+      {
+       "name": "Indigenous Peoples' Day",
+       "start": "2026-10-12",
+       "end": "2026-10-12"
+      },
+      {
+       "name": "Veterans Day",
+       "start": "2026-11-11",
+       "end": "2026-11-11"
+      },
+      {
+       "name": "Thanksgiving break",
+       "start": "2026-11-25",
+       "end": "2026-11-27"
+      },
+      {
+       "name": "Winter break",
+       "start": "2026-12-21",
+       "end": "2027-01-01"
+      }
+     ]
+    },
+    {
+     "name": "Spring 2027",
+     "classesStart": "2027-01-20",
+     "classesEnd": "2027-05-10",
+     "finalsStart": "2027-05-11",
+     "finalsEnd": "2027-05-18",
+     "moveIn": null,
+     "commencement": "2027-05-20",
+     "breaks": [
+      {
+       "name": "MLK Day",
+       "start": "2027-01-18",
+       "end": "2027-01-18"
+      },
+      {
+       "name": "Presidents' Day",
+       "start": "2027-02-15",
+       "end": "2027-02-15"
+      },
+      {
+       "name": "Spring break",
+       "start": "2027-03-01",
+       "end": "2027-03-05"
+      },
+      {
+       "name": "MassArt Day",
+       "start": "2027-03-25",
+       "end": "2027-03-25"
+      },
+      {
+       "name": "Patriots' Day",
+       "start": "2027-04-19",
+       "end": "2027-04-19"
+      }
+     ]
+    }
+   ],
+   "source": "https://massart.edu/academics/academic-calendar/"
+  },
+  {
+   "id": "simmons",
+   "name": "Simmons",
+   "terms": [
+    {
+     "name": "Fall 2026",
+     "classesStart": "2026-09-02",
+     "classesEnd": "2026-12-14",
+     "finalsStart": "2026-12-16",
+     "finalsEnd": "2026-12-19",
+     "moveIn": null,
+     "commencement": null,
+     "breaks": [
+      {
+       "name": "Labor Day",
+       "start": "2026-09-07",
+       "end": "2026-09-07"
+      },
+      {
+       "name": "Veterans Day",
+       "start": "2026-11-11",
+       "end": "2026-11-11"
+      },
+      {
+       "name": "Thanksgiving break",
+       "start": "2026-11-25",
+       "end": "2026-11-27"
+      }
+     ]
+    },
+    {
+     "name": "Spring 2027",
+     "classesStart": "2027-01-19",
+     "classesEnd": "2027-05-07",
+     "finalsStart": "2027-05-11",
+     "finalsEnd": "2027-05-14",
+     "moveIn": null,
+     "commencement": "2027-05-21",
+     "breaks": [
+      {
+       "name": "MLK Day",
+       "start": "2027-01-18",
+       "end": "2027-01-18"
+      },
+      {
+       "name": "Spring break",
+       "start": "2027-03-01",
+       "end": "2027-03-05"
+      },
+      {
+       "name": "Patriots' Day",
+       "start": "2027-04-19",
+       "end": "2027-04-19"
+      }
+     ]
+    }
+   ],
+   "source": "https://www.simmons.edu/academics/academic-calendar"
+  },
+  {
+   "id": "umassboston",
+   "name": "UMass Boston",
+   "terms": [
+    {
+     "name": "Fall 2026",
+     "classesStart": "2026-09-08",
+     "classesEnd": "2026-12-11",
+     "finalsStart": "2026-12-14",
+     "finalsEnd": "2026-12-18",
+     "moveIn": null,
+     "commencement": null,
+     "breaks": [
+      {
+       "name": "Labor Day",
+       "start": "2026-09-07",
+       "end": "2026-09-07"
+      },
+      {
+       "name": "Indigenous Peoples' Day",
+       "start": "2026-10-12",
+       "end": "2026-10-12"
+      },
+      {
+       "name": "Veterans Day",
+       "start": "2026-11-11",
+       "end": "2026-11-11"
+      },
+      {
+       "name": "Thanksgiving recess",
+       "start": "2026-11-26",
+       "end": "2026-11-29"
+      }
+     ]
+    },
+    {
+     "name": "Winter 2027",
+     "classesStart": "2027-01-04",
+     "classesEnd": "2027-01-22",
+     "finalsStart": null,
+     "finalsEnd": null,
+     "moveIn": null,
+     "commencement": null,
+     "breaks": [
+      {
+       "name": "MLK Day",
+       "start": "2027-01-18",
+       "end": "2027-01-18"
+      }
+     ]
+    },
+    {
+     "name": "Spring 2027",
+     "classesStart": "2027-01-25",
+     "classesEnd": "2027-05-12",
+     "finalsStart": "2027-05-17",
+     "finalsEnd": "2027-05-21",
+     "moveIn": null,
+     "commencement": "2027-05-27",
+     "breaks": [
+      {
+       "name": "Presidents' Day",
+       "start": "2027-02-15",
+       "end": "2027-02-15"
+      },
+      {
+       "name": "Spring break",
+       "start": "2027-03-14",
+       "end": "2027-03-21"
+      },
+      {
+       "name": "Patriots' Day",
+       "start": "2027-04-19",
+       "end": "2027-04-19"
+      }
+     ]
+    },
+    {
+     "name": "Fall 2027",
+     "classesStart": "2027-09-07",
+     "classesEnd": "2027-12-10",
+     "finalsStart": "2027-12-13",
+     "finalsEnd": "2027-12-17",
+     "moveIn": null,
+     "commencement": null,
+     "breaks": [
+      {
+       "name": "Labor Day",
+       "start": "2027-09-06",
+       "end": "2027-09-06"
+      },
+      {
+       "name": "Indigenous Peoples' Day",
+       "start": "2027-10-11",
+       "end": "2027-10-11"
+      },
+      {
+       "name": "Veterans Day",
+       "start": "2027-11-11",
+       "end": "2027-11-11"
+      },
+      {
+       "name": "Thanksgiving recess",
+       "start": "2027-11-25",
+       "end": "2027-11-28"
+      }
+     ]
+    }
+   ],
+   "source": "https://www.umb.edu/registrar/academic-calendar/"
+  }
+ ]
+}
