@@ -4,6 +4,7 @@ import { group, total, usual, len, timeOfDay } from './stats.js';
 import { read } from './read.js';
 import { calendar, moneySheet, give } from './files.js';
 import * as trail from './trail.js';
+import { send } from './inbox.js';
 import { state, save, snapshot, restore, id, broken } from './store.js';
 
 const $ = i => document.getElementById(i), view = $('view'), sheet = $('sheet');
@@ -204,10 +205,9 @@ function backupSheet() {
 const phone = () => `${matchMedia('(display-mode: standalone)').matches || navigator.standalone ? 'Home screen app' : 'In the browser'}, screen ${innerWidth} by ${innerHeight}`;
 function notesSheet() {
   const past = trail.steps(), waiting = state.notes.length, on = sheet.open ? sheet.querySelector('h2')?.textContent || SCREENS[tab][0] : SCREENS[tab][0];
-  form('What should change in this app?', waiting ? `${waiting} unsent note${waiting === 1 ? '' : 's'} will go with it.` : 'Write it the way you would say it. You choose who gets it, by text or email.', [['text', 'Your note', 'long', { hint: 'Example: plan more evenings near Berklee' }], ...(past.length ? [['steps', 'Send my last steps too, so it is clear what I mean', 'check']] : [])], { steps: true }, o => {
+  form('What should change in this app?', waiting ? `${waiting} unsent note${waiting === 1 ? '' : 's'} will go with it.` : 'Write it the way you would say it. It goes straight to the person who builds this app.', [['text', 'Your note', 'long', { hint: 'Example: plan more evenings near Berklee' }], ...(past.length ? [['steps', 'Send my last steps too, so it is clear what I mean', 'check']] : [])], { steps: true }, o => {
     if (o.text) { state.notes.push({ text: o.text, at: new Date().toISOString(), screen: on, steps: o.steps ? past : [], phone: phone() }); save(); } if (!state.notes.length) return 'Write something first.';
-    const text = trail.message(state.notes), sent = () => act(navigator.share ? 'Sent.' : 'Copied. Paste it into a message.', () => { state.notes = []; }), kept = () => { close(); draw(); toast('Not sent. Your note is kept here.'); };
-    (navigator.share ? navigator.share({ text }) : navigator.clipboard.writeText(text)).then(sent, kept);
+    const all = state.notes; state.notes = []; save(); close(); draw(); toast('Sending…'); send(all).then(t => toast(t));
   }, { button: 'Send', extra: past.length > 0 && h('details', { style: 'margin-top:14px' }, h('summary', { style: 'min-height:44px;padding:10px 0;cursor:pointer' }, 'See the steps that go with it'), h('ul.small.dim', {}, past.map(s => h('li', {}, trail.line(s))))) });
   quiet(sheet); // writing the note is not one of the steps
 }
