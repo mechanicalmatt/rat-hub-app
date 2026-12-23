@@ -232,7 +232,8 @@ function drawHome() {
     tile('Results', 'Which places and times do best', () => go('works')),
     tile('Ideas', 'Places to film, songs to play, events to be at', () => go('ideas')),
     tile('My schedule rules', 'When you work and when you are not free', rules),
-    tile('Backup', 'Save a copy of your schedule, money and replies', backupSheet))];
+    tile('Backup', 'Save a copy of your schedule, money and replies', backupSheet),
+    quiet(tile('Give feedback', 'Say what to change in this app', notesSheet)))];
 }
 
 // ---- screens
@@ -240,7 +241,7 @@ const SCREENS = { home: ['Menu', drawHome], week: ['Week', drawWeek], people: ['
 const TABS = ['home', 'video', 'week', 'people', 'money']; // Results and Ideas open from the menu
 function go(t) { tab = t; draw(); view.scrollTop = 0; view.focus({ preventScroll: true }); if (t === 'week' && !state.ready) rules(); }
 function draw() {
-  const keep = view.scrollTop; view.replaceChildren(...SCREENS[tab][1]().flat(9).filter(Boolean), quiet(h('button.plain.small.note', { type: 'button', onClick: notesSheet }, 'Something to change in this app?'))); view.scrollTop = keep; const n = duePeople().length;
+  const keep = view.scrollTop; view.replaceChildren(...SCREENS[tab][1]().flat(9).filter(Boolean), ...(tab === 'home' ? [] : [quiet(h('button.plain.small.note', { type: 'button', onClick: notesSheet }, 'Something to change in this app?'))])); view.scrollTop = keep; const n = duePeople().length;
   $('tabs').replaceChildren(...TABS.map(k => h('button', { type: 'button', 'aria-current': k === (TABS.includes(tab) ? tab : 'home') ? 'page' : null, onClick: () => k === 'video' ? location.assign('cam/') : go(k) }, k === 'video' ? 'Video' : SCREENS[k][0], k === 'people' && n > 0 && h('i', { 'aria-label': `${n} due` }, String(n)))));
 }
 async function weather() {
