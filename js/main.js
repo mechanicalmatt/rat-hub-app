@@ -3,6 +3,7 @@ import { planWeek, swaps, weatherAt, rate, partOf, PARTS, dayName, collegeOn } f
 import { group, total, usual, len, timeOfDay } from './stats.js';
 import { read } from './read.js';
 import { calendar, moneySheet, give } from './files.js';
+import * as trail from './trail.js';
 import { state, save, snapshot, restore, id, broken } from './store.js';
 
 const $ = i => document.getElementById(i), view = $('view'), sheet = $('sheet');
@@ -17,10 +18,11 @@ function h(tag, props, ...kids) {
   el.append(...kids.flat(9).filter(x => x !== null && x !== undefined && x !== false && x !== '')); return el;
 }
 const btn = (text, onClick, cls = '') => h('button.btn' + (cls && '.' + cls.replace(/ /g, '.')), { type: 'button', onClick }, text);
-let toastTimer; function toast(text, undo) { const t = $('toast'); t.replaceChildren(h('span', {}, text), ...(undo ? [h('button', { type: 'button', onClick: () => { t.hidden = true; undo(); } }, 'Undo')] : [])); t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 6000); }
+let toastTimer; function toast(text, undo) { trail.result(text); const t = $('toast'); t.replaceChildren(h('span', {}, text), ...(undo ? [h('button', { type: 'button', onClick: () => { t.hidden = true; undo(); } }, 'Undo')] : [])); t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 6000); }
 function act(text, fn) { const was = snapshot(); fn(); const ok = save(); close(); draw(); if (!ok) return toast('This phone is out of space, so that was not saved.'); if (text) toast(text, () => { restore(was); draw(); }); }
-function open(...kids) { sheet.replaceChildren(...kids.flat().filter(Boolean)); if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; } function close() { if (sheet.open) sheet.close(); }
+function open(...kids) { sheet.removeAttribute('data-quiet'); sheet.replaceChildren(...kids.flat().filter(Boolean)); if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; } function close() { if (sheet.open) sheet.close(); }
 sheet.addEventListener('click', e => { if (e.target === sheet) close(); });
+const quiet = el => { el.setAttribute('data-quiet', ''); return el; };
 const closer = (text = 'Close') => h('button.plain.wide', { type: 'button', style: 'text-align:center', onClick: close }, text);
 
 // One form builder for every form. fields: [key, label, type, extra]
@@ -108,7 +110,7 @@ function rules() {
   ], { ...p, latest: p.latest % 1440, edit: j('edit'), film: j('film'), reply: j('reply') }, o => {
     if (o.latest <= o.earliest) o.latest += 1440; if (o.latest - o.earliest < 120) return 'That leaves less than two hours a day.';
     act('Saved.', () => { const { edit: e, film, reply, ...rest } = o; state.prefs = { ...rest, jobs: p.jobs.map(x => ({ ...x, hours: { edit: e, film, reply }[x.id] })) }; state.ready = true; replan(week); });
-  }, { button: 'Save and plan', extra: h('div', {}, h('h2', { style: 'margin-top:22px;font-size:17px' }, 'When I am not free'), state.off.map(o => h('button.row', { type: 'button', onClick: () => offForm(o) }, h('span', {}, o.label || 'Not free', h('small', {}, offText(o))), h('em', {}, 'Change'))), h('div.acts', {}, btn('Add a time I am not free', () => offForm({ date: today(), from: 0, to: 1800, allDay: true })), btn('My places', spotsSheet), btn('Backup', backupSheet), btn('Note about this app', notesSheet))) });
+  }, { button: 'Save and plan', extra: h('div', {}, h('h2', { style: 'margin-top:22px;font-size:17px' }, 'When I am not free'), state.off.map(o => h('button.row', { type: 'button', onClick: () => offForm(o) }, h('span', {}, o.label || 'Not free', h('small', {}, offText(o))), h('em', {}, 'Change'))), h('div.acts', {}, btn('Add a time I am not free', () => offForm({ date: today(), from: 0, to: 1800, allDay: true })), btn('My places', spotsSheet), btn('Backup', backupSheet), quiet(btn('Something to change?', notesSheet)))) });
 }
 const offText = o => `${o.date ? T.nice(o.date) + (o.until && o.until > o.date ? ' to ' + T.nice(o.until) : '') : 'Every ' + o.days.map(d => T.DAYS[d]).join(', ')}${(o.from || 0) === 0 && (o.to ?? 1800) >= 1440 ? ', all day' : ', ' + ((o.from || 0) === 0 ? 'until ' + T.clock(o.to) : o.to >= 1440 ? 'after ' + T.clock(o.from) : T.span(o.from, o.to))}`;
 function offForm(o) {
@@ -199,11 +201,20 @@ function backupSheet() {
   const pick = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: async e => { const f = e.target.files[0]; if (!f) return; const was = snapshot(); try { restore(await f.text()); close(); draw(); toast('Backup loaded.', () => { restore(was); draw(); }); } catch (x) { close(); toast(x instanceof SyntaxError ? 'That file is not a Rat Hub backup.' : x.message); } } });
   open(h('h2', {}, 'Backup'), h('p.dim', {}, 'Everything is stored on this phone only. Save a copy to Files or iCloud now and then, and before you change phones.'), state.backup && h('p.dim.small', { style: 'margin-top:6px' }, `Last backup: ${T.nice(state.backup)}`), h('div.acts', {}, btn('Save a backup', async () => { if (await give(`rat-hub-backup-${today()}.json`, snapshot(), 'application/json')) act('', () => { state.backup = today(); }); }, 'main'), btn('Load a backup', () => pick.click())), pick, closer());
 }
-function notesSheet() { form('What should change in this app?', state.notes.length ? `${state.notes.length} unsent note${state.notes.length === 1 ? '' : 's'} will go with it.` : 'You choose who gets it, by text or email.', [['text', 'Your note', 'long', { hint: 'Example: plan more evenings near Berklee' }]], {}, o => { if (o.text) { state.notes.push(o.text); save(); } if (!state.notes.length) return 'Write something first.'; const text = 'Rat Hub notes:\n' + state.notes.map(n => '- ' + n).join('\n'); (navigator.share ? navigator.share({ text }) : navigator.clipboard.writeText(text)).then(() => act(navigator.share ? 'Sent.' : 'Copied. Paste it into a message.', () => { state.notes = []; })).catch(() => { close(); toast('Not sent. Your note is kept here.'); }); }, { button: 'Send' }); }
+const phone = () => `${matchMedia('(display-mode: standalone)').matches || navigator.standalone ? 'Home screen app' : 'In the browser'}, screen ${innerWidth} by ${innerHeight}`;
+function notesSheet() {
+  const past = trail.steps(), waiting = state.notes.length, on = sheet.open ? sheet.querySelector('h2')?.textContent || SCREENS[tab][0] : SCREENS[tab][0];
+  form('What should change in this app?', waiting ? `${waiting} unsent note${waiting === 1 ? '' : 's'} will go with it.` : 'Write it the way you would say it. You choose who gets it, by text or email.', [['text', 'Your note', 'long', { hint: 'Example: plan more evenings near Berklee' }], ...(past.length ? [['steps', 'Send my last steps too, so it is clear what I mean', 'check']] : [])], { steps: true }, o => {
+    if (o.text) { state.notes.push({ text: o.text, at: new Date().toISOString(), screen: on, steps: o.steps ? past : [], phone: phone() }); save(); } if (!state.notes.length) return 'Write something first.';
+    const text = trail.message(state.notes), sent = () => act(navigator.share ? 'Sent.' : 'Copied. Paste it into a message.', () => { state.notes = []; }), kept = () => { close(); draw(); toast('Not sent. Your note is kept here.'); };
+    (navigator.share ? navigator.share({ text }) : navigator.clipboard.writeText(text)).then(sent, kept);
+  }, { button: 'Send', extra: past.length > 0 && h('details', { style: 'margin-top:14px' }, h('summary', { style: 'min-height:44px;padding:10px 0;cursor:pointer' }, 'See the steps that go with it'), h('ul.small.dim', {}, past.map(s => h('li', {}, trail.line(s))))) });
+  quiet(sheet); // writing the note is not one of the steps
+}
 
 // ---- type anything
 $('tell').onsubmit = e => {
-  e.preventDefault(); const text = $('say').value.trim(); if (!text) return; const r = read(text, { today: today(), now: now(), spots: state.spots, events: events() }); $('say').blur(); const type = r.type; delete r.type;
+  e.preventDefault(); const text = $('say').value.trim(); if (!text) return; trail.add(`Typed “${text}” on ${SCREENS[tab][0]}`); const r = read(text, { today: today(), now: now(), spots: state.spots, events: events() }); $('say').blur(); const type = r.type; delete r.type;
   if (type === 'outing') logForm(r); else if (type === 'person') personForm(r); else if (type === 'gig') gigForm(r); else if (type === 'off') offForm(r); else if (type === 'plan') planForm(r);
   else { open(h('h2', {}, 'What is this about?'), h('p.dim', {}, `“${text}”`), h('div.acts', {}, btn('An outing', () => logForm({ date: today(), from: 1140, to: 1260, mood: 2, note: text })), btn('A person', () => personForm({ turn: 'them', since: today(), name: '', note: text })), btn('A plan', () => planForm({ title: text, date: today(), from: 720, to: 780 })), btn('A time I am not free', () => offForm({ date: today(), from: 0, to: 1800, label: text }))), closer()); return; }
   $('say').value = '';
@@ -213,7 +224,7 @@ $('tell').onsubmit = e => {
 const SCREENS = { week: ['Week', drawWeek], people: ['Replies', drawPeople], money: ['Money', drawMoney], works: ['Results', drawWorks], ideas: ['Ideas', drawIdeas] };
 function go(t) { tab = t; draw(); view.scrollTop = 0; view.focus({ preventScroll: true }); }
 function draw() {
-  const keep = view.scrollTop; view.replaceChildren(...SCREENS[tab][1]().flat(9).filter(Boolean)); view.scrollTop = keep; const n = duePeople().length;
+  const keep = view.scrollTop; view.replaceChildren(...SCREENS[tab][1]().flat(9).filter(Boolean), quiet(h('button.plain.small.note', { type: 'button', onClick: notesSheet }, 'Something to change in this app?'))); view.scrollTop = keep; const n = duePeople().length;
   $('tabs').replaceChildren(...Object.entries(SCREENS).map(([k, [name]]) => h('button', { type: 'button', 'aria-current': k === tab ? 'page' : null, onClick: () => go(k) }, name, k === 'people' && n > 0 && h('i', { 'aria-label': `${n} due` }, String(n)))));
 }
 async function weather() {
@@ -224,7 +235,7 @@ async function weather() {
   } catch (e) { console.warn('weather', e); data.wxFail = !data.wx; }
 }
 const load = f => fetch(`data/${f}.json`).then(r => r.ok ? r.json() : Promise.reject(new Error(f + ' ' + r.status))).catch(e => { console.warn(e); return null; });
-week = T.monday(today()); draw();
+trail.watch(() => SCREENS[tab][0]); trail.add('Opened the app'); week = T.monday(today()); draw();
 const [c, e, f] = await Promise.all([load('colleges'), load('events'), load('film'), weather()]); data.colleges = c?.list || []; data.events = e?.list || []; data.film = f?.list || []; data.checked = e?.checked || ''; draw();
 if (!state.ready) rules();
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(e => console.warn('offline copy', e)); // lets it open with no signal

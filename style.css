@@ -34,3 +34,5 @@ dialog { width: 100%; max-width: 620px; max-height: 88dvh; overflow: auto; overs
 #toast { position: fixed; left: 12px; right: 12px; bottom: calc(124px + env(safe-area-inset-bottom)); max-width: 596px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--text); color: #1a1d22; border-radius: 12px; padding: 6px 14px; min-height: 48px; z-index: 5; } #toast button { background: none; border: 0; font-weight: 700; min-height: 44px; color: #6b4a00; }
 
 #gate { position: fixed; inset: 0; z-index: 5; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 24px max(24px, calc(50vw - 180px)); background: var(--bg); text-align: center; } #gate img { border-radius: 22px; }
+
+.note { display: block; width: 100%; margin-top: 28px; min-height: 44px; text-align: center; color: var(--dim); }
