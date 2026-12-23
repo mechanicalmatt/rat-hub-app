@@ -8,7 +8,7 @@ import { state, save, snapshot, restore, id, broken } from './store.js';
 
 const $ = i => document.getElementById(i), view = $('view'), sheet = $('sheet');
 const data = { colleges: [], events: [], film: [], checked: '', wx: null, wxFail: false };
-let tab = 'week', week = null, measure = 'people';
+let tab = 'home', week = null, measure = 'people';
 const today = () => T.toDay(new Date()), now = () => T.nowMin(new Date()), cash = n => '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0 });
 
 // ---- small helpers
@@ -220,12 +220,28 @@ $('tell').onsubmit = e => {
   $('say').value = '';
 };
 
+// ---- main menu: every part of the app, one tap away
+function drawHome() {
+  const t = today(), next = Object.values(state.weeks).flatMap(w => w.blocks).filter(b => b.status === 'planned' && (b.date > t || (b.date === t && b.to > now()))).sort((a, b) => a.date.localeCompare(b.date) || a.from - b.from)[0], n = duePeople().length, month = [...state.log.map(o => [o.date, total(o)]), ...state.gigs.map(g => [g.date, g.amount])].filter(([d]) => d.slice(0, 7) === t.slice(0, 7)).reduce((s, [, v]) => s + v, 0);
+  const tile = (name, say, onClick, cls = '') => h('button.tile' + cls, { type: 'button', onClick }, h('b', {}, name), h('span', {}, say));
+  return [h('h1', {}, 'What do you want to do?'), h('div.menu', {},
+    h('a.tile.lead', { href: 'cam/' }, h('b', {}, 'Edit a video'), h('span', {}, 'Pick a clip and get four versions with the camera work done')),
+    tile('My week', !state.ready ? 'Get a plan for where to perform. Takes a minute to set up' : next ? `Next: ${next.title}, ${T.nice(next.date)}` : 'Where to perform and when to work', () => go('week')),
+    tile('Replies', n ? `${n} to handle today` : 'Who is waiting to hear from you', () => go('people')),
+    tile('Money', month ? `${cash(month)} so far this month` : 'Cash, Venmo and tips added up', () => go('money')),
+    tile('Results', 'Which places and times do best', () => go('works')),
+    tile('Ideas', 'Places to film, songs to play, events to be at', () => go('ideas')),
+    tile('My schedule rules', 'When you work and when you are not free', rules),
+    tile('Backup', 'Save a copy of your schedule, money and replies', backupSheet))];
+}
+
 // ---- screens
-const SCREENS = { week: ['Week', drawWeek], people: ['Replies', drawPeople], money: ['Money', drawMoney], works: ['Results', drawWorks], ideas: ['Ideas', drawIdeas] };
-function go(t) { tab = t; draw(); view.scrollTop = 0; view.focus({ preventScroll: true }); }
+const SCREENS = { home: ['Menu', drawHome], week: ['Week', drawWeek], people: ['Replies', drawPeople], money: ['Money', drawMoney], works: ['Results', drawWorks], ideas: ['Ideas', drawIdeas] };
+const TABS = ['home', 'video', 'week', 'people', 'money']; // Results and Ideas open from the menu
+function go(t) { tab = t; draw(); view.scrollTop = 0; view.focus({ preventScroll: true }); if (t === 'week' && !state.ready) rules(); }
 function draw() {
   const keep = view.scrollTop; view.replaceChildren(...SCREENS[tab][1]().flat(9).filter(Boolean), quiet(h('button.plain.small.note', { type: 'button', onClick: notesSheet }, 'Something to change in this app?'))); view.scrollTop = keep; const n = duePeople().length;
-  $('tabs').replaceChildren(...Object.entries(SCREENS).map(([k, [name]]) => h('button', { type: 'button', 'aria-current': k === tab ? 'page' : null, onClick: () => go(k) }, name, k === 'people' && n > 0 && h('i', { 'aria-label': `${n} due` }, String(n)))));
+  $('tabs').replaceChildren(...TABS.map(k => h('button', { type: 'button', 'aria-current': k === (TABS.includes(tab) ? tab : 'home') ? 'page' : null, onClick: () => k === 'video' ? location.assign('cam/') : go(k) }, k === 'video' ? 'Video' : SCREENS[k][0], k === 'people' && n > 0 && h('i', { 'aria-label': `${n} due` }, String(n)))));
 }
 async function weather() {
   if (data.wxAt && Date.now() - data.wxAt < 36e5) return;
@@ -237,6 +253,5 @@ async function weather() {
 const load = f => fetch(`data/${f}.json`).then(r => r.ok ? r.json() : Promise.reject(new Error(f + ' ' + r.status))).catch(e => { console.warn(e); return null; });
 trail.watch(() => SCREENS[tab][0]); trail.add('Opened the app'); week = T.monday(today()); draw();
 const [c, e, f] = await Promise.all([load('colleges'), load('events'), load('film'), weather()]); data.colleges = c?.list || []; data.events = e?.list || []; data.film = f?.list || []; data.checked = e?.checked || ''; draw();
-if (!state.ready) rules();
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(e => console.warn('offline copy', e)); // lets it open with no signal
 document.addEventListener('visibilitychange', async () => { if (document.hidden) return; await weather(); if (!sheet.open) draw(); });

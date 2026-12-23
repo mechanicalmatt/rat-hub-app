@@ -36,3 +36,5 @@ dialog { width: 100%; max-width: 620px; max-height: 88dvh; overflow: auto; overs
 #gate { position: fixed; inset: 0; z-index: 5; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 24px max(24px, calc(50vw - 180px)); background: var(--bg); text-align: center; } #gate img { border-radius: 22px; }
 
 .note { display: block; width: 100%; margin-top: 28px; min-height: 44px; text-align: center; color: var(--dim); }
+
+.menu { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; } .tile { display: flex; flex-direction: column; justify-content: flex-start; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; min-height: 92px; color: var(--text); text-decoration: none; } .tile b { display: block; font-size: 17px; } .tile span { display: block; margin-top: 3px; font-size: 14px; line-height: 1.35; color: var(--dim); overflow-wrap: anywhere; } .tile.lead { grid-column: 1 / -1; background: var(--brass); border-color: var(--brass); color: var(--ink); } .tile.lead b { font-size: 21px; } .tile.lead span { color: #3d3009; font-size: 15px; }

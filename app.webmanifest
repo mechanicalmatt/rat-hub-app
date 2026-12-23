@@ -1,7 +1,7 @@
 {
   "name": "Rat Hub",
   "short_name": "Rat Hub",
-  "description": "Plans the rat's week and keeps track of money and replies.",
+  "description": "Edits the rat's videos, plans the week, and keeps track of money and replies.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

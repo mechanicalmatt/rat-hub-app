@@ -14,6 +14,7 @@ export function message(notes) {
 }
 // Watches taps and changes for the whole page. where() names the screen in view.
 export function watch(where) {
+  addEventListener('pageshow', e => { if (e.persisted) try { list = JSON.parse(localStorage.getItem(KEY)) || []; } catch {} }); // back from the video editor
   const spot = el => { const d = el.closest('dialog'), t = d?.querySelector('h2')?.textContent; return t ? `in “${cut(t, 50)}”` : `on ${where()}`; };
   document.addEventListener('click', e => {
     const b = e.target.closest?.('button, a, .btn'); if (!b || b.closest('[data-quiet]')) return;
